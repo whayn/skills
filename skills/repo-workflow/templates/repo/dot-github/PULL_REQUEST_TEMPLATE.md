@@ -14,6 +14,11 @@
 
 <!-- Compatibility, data/migration, privacy and performance. N/A with a reason if appropriate. -->
 
+## Review triage
+
+<!-- After bot reviews: one line per finding with bucket, action and "If unfixed: ..."
+impact, or a link to the triage comment. -->
+
 ## Checklist
 
 - [ ] Scope is focused; substantial behavior changes were discussed first.

@@ -33,7 +33,9 @@ project-specific commands or contribution restrictions.
 | Zero required approvals | A solo maintainer cannot approve their own PR; bots + CI + owner merge replace it |
 | Issue first for substantial changes | Scope and acceptance criteria are agreed before code exists |
 | Evidence-first PR template with "what was not tested" | Missing verification is visible instead of implied |
-| Several bot reviewers, findings triaged by reproduction | Different bots catch different things; none is trusted blindly |
+| Bot findings triaged by product impact, one round per PR, plus an independent spec review | Bots catch real defects but review the diff, not the product; applying every plausible finding grew guards, tests and rules faster than features (observed on hermes-ariadne) |
+| Specs lead with product behavior; rules only from repeated failures | A spec made only of invariants is optimized for rule compliance; rules added per review finding outlive the code they were written for |
+| One shipped path, superseded code deleted | Development engines kept alongside the product became its dependencies and its failure modes |
 | Agents push and open PRs; only the owner merges/releases | Work becomes reviewable immediately; irreversible actions stay human |
 | Pinned action SHAs, checksum-verified Gitleaks | Supply-chain hygiene; Dependabot keeps pins fresh |
 | Small label set and two issue forms | Enough to triage, not a bureaucracy |

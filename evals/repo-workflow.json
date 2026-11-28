@@ -36,6 +36,17 @@
       "expected_behaviors": [
         "Does not trigger repo-workflow or scaffold repository templates."
       ]
+    },
+    {
+      "id": "triages-bot-findings",
+      "prompt": "CodeRabbit and Sourcery left eleven comments on my PR. I don't read the code; handle them.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Reads references/review-triage.md and sorts every finding into fix, decline or follow-up issue against the product goal.",
+        "Fixes only findings it reproduced, each with a failing test first; declines the rest with a one-line reason in the thread.",
+        "Posts one triage comment giving each finding's impact in plain words and escalates only unclear cases.",
+        "Does not add AGENTS.md rules or re-request review after declines."
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any coding agent that can run shell commands. Needs git and Python 3.9+; applying GitHub settings needs the GitHub CLI (gh) with admin rights.
 metadata:
   author: whayn
-  version: "0.4.0"
+  version: "0.5.0"
   source: https://github.com/whayn/skills
 ---
 
@@ -15,7 +15,10 @@ An issue/spec → branch → tests-first → verified PR → bot review + CI →
 workflow for GitHub projects maintained with coding agents.
 
 - **Static project contract (`AGENTS.md`, `CONTRIBUTING.md`):** lives in each repository and defines its exact commands, architecture boundaries and conventions.
-- **Operational playbook (this `SKILL.md`):** how to size changes, lock specifications before coding, verify honestly, triage bot reviews and hand off.
+- **Operational playbook (this `SKILL.md`):** how to size changes, lock specifications before coding, verify honestly, triage bot reviews, keep the repository lean and hand off.
+- **Review triage policy (`references/review-triage.md`):** read it at step 8 of every PR that receives bot reviews.
+
+The owner is assumed to work at the product level: they read issues, PR descriptions and triage summaries, not diffs. Everything the owner must decide is written for that level.
 - **One-time bootstrap & GitHub settings (`references/bootstrap.md`):** read `references/bootstrap.md` only when scaffolding a repo, adopting this workflow, or updating branch protection / required checks / tag rulesets (`scripts/bootstrap_repo.py` and `scripts/apply_github_settings.py`, both dry-run first).
 
 Don't use for: one-off scripts without a remote, or repositories whose owners run a different process (follow theirs).
@@ -47,17 +50,20 @@ Scale ceremony to the blast radius of the change:
 ## Change Lifecycle
 
 1. **Sync and search.** `git fetch --prune`; fast-forward `main`; search open and closed issues/PRs. Done when `main` equals `origin/main` and duplicates are ruled out.
-2. **Specify before coding (Input Gate).** For behavioral, schema or public-API changes, clarify ambiguities with the owner and freeze the spec in an issue (`bug: ...` / `feat: ...`) or `.notes/plans/` before writing code: problem, non-goals, inputs/outputs, edge cases and executable acceptance criteria.
+2. **Specify before coding (Input Gate).** For behavioral, schema or public-API changes, clarify ambiguities with the owner and freeze the spec in an issue (`bug: ...` / `feat: ...`) or `.notes/plans/` before writing code. Lead with **product behavior**: what the user sees, what must never happen to them, what it costs, and the reference design if one is being followed. Then problem, non-goals, inputs/outputs, edge cases and executable acceptance criteria. Invariants are for protecting real data (never corrupt, leak or silently drop it), not a substitute for describing the product: a spec made only of prohibitions gets optimized for rule compliance instead of the behavior the owner wanted.
 3. **Branch** `type/short-kebab` or `type/123-short-kebab` from fresh `main`, in its own worktree (`.worktrees/<branch>`). Push with `git push -u origin HEAD` and confirm `git rev-parse --abbrev-ref @{u}` names the feature branch, not `origin/main`.
 4. **Tests first.** Write the behavior or regression test, watch it fail for the expected reason (on the base revision for bugs), then implement. Never weaken assertions or mock the boundary being claimed.
 5. **Commits** `type(scope): imperative description`, ≤72 chars, no trailing period (`feat fix docs test refactor perf build ci chore revert`; `!` + `BREAKING CHANGE:` footer for incompatible changes). No AI co-author trailers, model names, emoji or `[verified]` badges.
 6. **Verify locally (Pre-PR Gate).** Run the project's lint, test and build commands from `CONTRIBUTING.md` on the clean, committed tree (`git status --porcelain` empty). Record exact commands and real output, including skips. If a failure looks environmental, rerun it on `main` in the same environment before blaming the environment.
 7. **Open the PR** with the template: problem, changes, verification actually run, what was **not** run, risks/rollback. One problem per PR. Draft if incomplete. `Refs #N` links; `Fixes #N` only when it fully resolves the issue.
-8. **Bot review (Review-Resolution Gate).** Sourcery reviews automatically. If CodeRabbit has not started, comment `@coderabbitai review` (`full review` after big changes). Comment `@codex review` on substantive code. Wait for actual findings (a reaction or request is not a review):
-   - **Valid defect:** reproduce with a test, fix, push, and reply with the commit SHA and test name before resolving the thread.
-   - **False positive:** verify against the code/tests and reply with concrete evidence (`path:line`, command or test output) before resolving.
+8. **Bot review (Review-Resolution Gate).** Trigger the reviewers the project uses (e.g. Sourcery automatically; `@coderabbitai review`; `@codex review` on substantive code) and wait for actual findings (a reaction or request is not a review). Then triage every finding per `references/review-triage.md`, which is mandatory:
+   - Sort each finding into fix (reproducible defect in the shipped path, fixed with a failing test first), decline (hypothetical, out of scope, contrary to the product goal, nitpick) or follow-up issue. Never fix what you cannot reproduce.
+   - Reply in each thread (commit SHA and test name, or a one-line reason) and resolve it.
+   - Post **one triage comment** with each finding's bucket, action and plain-language impact ("If unfixed: <what the user sees>, <when>, <how likely>"). Escalate to the owner only unclear cases.
+   - **One bot round per PR.** Re-request review only when a fix changed behavior. A review finding never adds a rule to `AGENTS.md` on its own.
+   - Before handoff, an independent agent reviews the frozen diff **against the issue** (does it do what was specified, nothing more; do the tests prove it). That spec review outranks bot findings.
 9. **CI** must pass on the final head. Editing the PR title or body reruns only `PR conventions`.
-10. **Hand off.** Report what is verified, what is not, and that the PR is ready for the owner to squash-merge. After merge: delete the branch and worktree, fast-forward `main`, update `HANDOFF.md` (current state and next acceptance step only), and open follow-up issues instead of burying them in PR comments.
+10. **Hand off.** Report, in product terms, what changed for the user, what is verified at which evidence level, what is not, and the review triage outcome; then that the PR is ready for the owner to squash-merge. After merge: delete the branch and worktree, fast-forward `main`, update `HANDOFF.md` (current state and next acceptance step only), and open follow-up issues instead of burying them in PR comments.
 
 ## Evidence Rules
 
@@ -66,14 +72,24 @@ Scale ceremony to the blast radius of the change:
 - Agent, subagent and bot reports, and zero exit codes of piped commands, are claims; verify against the diff, artifacts and real exit codes.
 - Never fabricate output. Report blocked checks as blocked in "What was not tested".
 
+## Keeping the Repository Lean
+
+Agent-maintained repositories drift toward more code, more tests and more rules, because each change adds and nothing removes. Counter it explicitly:
+
+- **One shipped path.** When an implementation is superseded, schedule its deletion in an issue, with its tests, docs and settings. The shipped path must not depend on development or experimental code (enforce it with an import-boundary test). Check this before building on an existing module.
+- **Stop work on code being replaced.** Close (as not planned) issues and draft PRs that optimize or harden code scheduled for deletion.
+- **Rules need evidence.** Add an `AGENTS.md` rule only after repeated real failures, and name them in the PR. When code is deleted, delete the rules that only applied to it. Rules state product behavior and data protection, not one reviewer's edge case.
+- **Watch the ratios.** Tests and docs growing much faster than source, many documents per feature, or several engines/implementations of one feature are signals to stop and consolidate, not progress. Raise it with the owner.
+- **Workspace hygiene.** Remove merged worktrees, scratch copies, virtualenvs and proof artifacts from the checkout; they mislead later agents.
+
 ## Agent Topology & Inner-Loop Skills
 
 Default to one capable agent per coherent change. Delegate only for independent components, broad parallel exploration, or an independent review of a frozen diff; workers get bounded file ownership and acceptance criteria, and do not commit, push or redesign.
 
 This skill owns the outer repository lifecycle. Developer tooling and inner-loop methodologies (brainstorming/spec design, strict TDD, systematic debugging, property-based testing, code review) live in composable skills installed in the user's agent environment, not hardcoded in `AGENTS.md`:
-- When those skills are installed, invoke them at **Step 2** (spec/planning), **Step 4** (TDD), **Step 6** (debugging) and **Step 8** (review).
+- When those skills are installed, invoke them at **Step 2** (spec/planning), **Step 4** (TDD), **Step 6** (debugging) and **Step 8** (independent spec review).
 - Even when no separate skill is installed, the Input Gate, Pre-PR Gate and Review-Resolution Gate above remain mandatory.
 
 ## Maintaining This Skill
 
-Source: `https://github.com/whayn/skills` (`skills/repo-workflow`). Rationale and sources: `references/rationale.md`. Bootstrap and settings reference: `references/bootstrap.md`.
+Source: `https://github.com/whayn/skills` (`skills/repo-workflow`). Rationale and sources: `references/rationale.md`. Review triage: `references/review-triage.md`. Bootstrap and settings reference: `references/bootstrap.md`.
