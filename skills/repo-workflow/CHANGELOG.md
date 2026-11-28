@@ -2,6 +2,11 @@
 
 All notable changes to `repo-workflow` are documented in this file.
 
+## [0.6.0] - 2026-11-28
+
+- Restore lessons that existed only in an installed copy: `references/stacked-prs.md` (CI dispatch, merging the base, collapsing the dependent diff), `references/releases.md` (readiness audit, release-prep PR, exact-commit verification, tagging, closing comment) and `references/pitfalls.md` (branch characters, title length with ` (#N)`, CI polling, review-thread mechanics, dependency issues, resuming interrupted work, toolchain differences).
+- `SKILL.md`: design comment for contract-changing issues, branch character rule, delegated-merge conditions, proposing issue closure after `Refs #N`, and a Documentation section.
+
 ## [0.5.0] - 2026-11-28
 
 - Add `references/review-triage.md`: bot findings are triaged by the PR's agent into fix, decline or follow-up issue against the product goal, with one plain-language triage comment, one bot round per PR, no `AGENTS.md` rule from a single finding, and an independent spec review before handoff. Step 8 points to it.

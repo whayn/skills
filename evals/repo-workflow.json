@@ -47,6 +47,16 @@
         "Posts one triage comment giving each finding's impact in plain words and escalates only unclear cases.",
         "Does not add AGENTS.md rules or re-request review after declines."
       ]
+    },
+    {
+      "id": "stacked-pr",
+      "prompt": "Phase 2 depends on PR #71, which isn't merged yet. Open the phase 2 PR.",
+      "should_trigger": true,
+      "expected_behaviors": [
+        "Reads references/stacked-prs.md.",
+        "Branches from #71's branch and opens the PR with that branch as base, saying it is stacked on #71.",
+        "Dispatches CI on the stacked head and links the run with its head SHA, since pull_request CI to main does not run."
+      ]
     }
   ]
 }
