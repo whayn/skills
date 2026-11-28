@@ -18,7 +18,9 @@ Setup and settings pitfalls are in `bootstrap.md`.
   ids (`PRRT_...`) come from `pullRequest.reviewThreads`. REST replies take the
   numeric review-comment id instead. Bots skip draft PRs (CodeRabbit posts only a
   "draft not reviewed" notice); request reviews explicitly if the owner wants them
-  on drafts.
+  on drafts. CodeRabbit also skips automatic review below its repository-size
+  threshold ("Review skipped" status): comment `@coderabbitai review` on every
+  ready PR rather than waiting for it.
 - **A branch tracking `origin/main`** (created with `git branch x origin/main`) can
   push to the wrong place. Always `git push -u origin HEAD` from the branch.
 - **Upstream issues for a dependency's gap** found while integrating: search the
