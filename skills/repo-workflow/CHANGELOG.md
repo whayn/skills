@@ -2,6 +2,10 @@
 
 All notable changes to `repo-workflow` are documented in this file.
 
+## [0.6.3] - 2026-11-28
+
+- Step 8, CONTRIBUTING template and pitfalls: always comment `@coderabbitai review` on a ready PR; CodeRabbit skips automatic review on small repositories.
+
 ## [0.6.2] - 2026-11-28
 
 - Review triage: the product-goal and hypothetical buckets never decline a reproducible break of a data-protection rule; escalate declines with user-visible harm, consistently in `SKILL.md`, the reference and the `AGENTS.md`/`CONTRIBUTING.md` templates (found by Sourcery on hermes-ariadne#72).

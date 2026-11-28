@@ -87,7 +87,8 @@ a draft and disclose missing verification.
   agent-assisted work, state which checks were actually run. Do not fabricate
   review or testing claims.
 - Automated reviewers: Sourcery reviews automatically; comment
-  `@coderabbitai review` if CodeRabbit has not started, and `@codex review` on
+  `@coderabbitai review` on every ready PR (it skips automatic review on small
+  repositories), and `@codex review` on
   substantive code. A request is not a completed review. Bots complement tests
   and maintainer judgment; they do not certify correctness.
 - The PR's author triages bot findings against the product (`AGENTS.md`): fix

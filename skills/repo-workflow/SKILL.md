@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any coding agent that can run shell commands. Needs git and Python 3.9+; applying GitHub settings needs the GitHub CLI (gh) with admin rights.
 metadata:
   author: whayn
-  version: "0.6.2"
+  version: "0.6.3"
   source: https://github.com/whayn/skills
 ---
 
@@ -57,7 +57,7 @@ Scale ceremony to the blast radius of the change:
 5. **Commits** `type(scope): imperative description`, ≤72 chars, no trailing period (`feat fix docs test refactor perf build ci chore revert`; `!` + `BREAKING CHANGE:` footer for incompatible changes). No AI co-author trailers, model names, emoji or `[verified]` badges.
 6. **Verify locally (Pre-PR Gate).** Run the project's lint, test and build commands from `CONTRIBUTING.md` on the clean, committed tree (`git status --porcelain` empty). Record exact commands and real output, including skips. If a failure looks environmental, rerun it on `main` in the same environment before blaming the environment.
 7. **Open the PR** with the template: problem, changes, verification actually run, what was **not** run, risks/rollback. One problem per PR. Draft if incomplete. `Refs #N` links; `Fixes #N` only when it fully resolves the issue.
-8. **Bot review (Review-Resolution Gate).** Trigger the reviewers the project uses (e.g. Sourcery automatically; `@coderabbitai review`; `@codex review` on substantive code) and wait for actual findings (a reaction or request is not a review). Then triage every finding per `references/review-triage.md`, which is mandatory:
+8. **Bot review (Review-Resolution Gate).** Trigger the reviewers the project uses: Sourcery reviews automatically; **always comment `@coderabbitai review` once the PR is ready** (CodeRabbit skips automatic review on small or new repositories and on non-default bases, and the explicit command overrides that); `@codex review` on substantive code and wait for actual findings (a reaction or request is not a review). Then triage every finding per `references/review-triage.md`, which is mandatory:
    - Sort each finding into fix (reproducible defect in the shipped path, fixed with a failing test first), decline (hypothetical, out of scope, contrary to the product goal, nitpick) or follow-up issue. Never fix what you cannot reproduce.
    - Reply in each thread (commit SHA and test name, or a one-line reason) and resolve it (mechanics: `references/pitfalls.md`).
    - Post **one triage comment** with each finding's bucket, action and plain-language impact ("If unfixed: <what the user sees>, <when>, <how likely>"). Escalate to the owner unclear cases and any finding declined despite user-visible harm. A reproducible break of a data-protection rule is always a fix, never "contrary to the product goal".
