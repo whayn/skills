@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any coding agent that can run shell commands. Needs git and Python 3.9+; applying GitHub settings needs the GitHub CLI (gh) with admin rights.
 metadata:
   author: whayn
-  version: "0.6.1"
+  version: "0.6.2"
   source: https://github.com/whayn/skills
 ---
 
@@ -60,7 +60,7 @@ Scale ceremony to the blast radius of the change:
 8. **Bot review (Review-Resolution Gate).** Trigger the reviewers the project uses (e.g. Sourcery automatically; `@coderabbitai review`; `@codex review` on substantive code) and wait for actual findings (a reaction or request is not a review). Then triage every finding per `references/review-triage.md`, which is mandatory:
    - Sort each finding into fix (reproducible defect in the shipped path, fixed with a failing test first), decline (hypothetical, out of scope, contrary to the product goal, nitpick) or follow-up issue. Never fix what you cannot reproduce.
    - Reply in each thread (commit SHA and test name, or a one-line reason) and resolve it (mechanics: `references/pitfalls.md`).
-   - Post **one triage comment** with each finding's bucket, action and plain-language impact ("If unfixed: <what the user sees>, <when>, <how likely>"). Escalate to the owner only unclear cases.
+   - Post **one triage comment** with each finding's bucket, action and plain-language impact ("If unfixed: <what the user sees>, <when>, <how likely>"). Escalate to the owner unclear cases and any finding declined despite user-visible harm. A reproducible break of a data-protection rule is always a fix, never "contrary to the product goal".
    - **One bot round per PR.** Re-request review only when a fix changed behavior. A review finding never adds a rule to `AGENTS.md` on its own.
    - Before handoff, an independent agent reviews the frozen diff **against the issue** (does it do what was specified, nothing more; do the tests prove it). That spec review outranks bot findings.
 9. **CI** must pass on the final head. Editing the PR title or body reruns only `PR conventions`.

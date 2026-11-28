@@ -2,6 +2,10 @@
 
 All notable changes to `repo-workflow` are documented in this file.
 
+## [0.6.2] - 2026-11-28
+
+- Review triage: the product-goal and hypothetical buckets never decline a reproducible break of a data-protection rule; escalate declines with user-visible harm, consistently in `SKILL.md`, the reference and the `AGENTS.md`/`CONTRIBUTING.md` templates (found by Sourcery on hermes-ariadne#72).
+
 ## [0.6.1] - 2026-11-28
 
 - "Keeping the Repository Lean": untangle the shipped path in two PRs (verbatim AST-identical split with a fresh-interpreter boundary test and a head-vs-base failure-set diff, then deletion).

@@ -13,9 +13,13 @@ escalates.
 | Defect in the shipped path, reproducible | Failing test first, fix, reply with commit SHA and test name, resolve |
 | Hypothetical edge case or extra hardening | Decline with a one-line reason (why it cannot happen, or why the impact is acceptable), resolve |
 | Code that is development-only or scheduled for deletion | Decline as out of scope, resolve |
-| Contrary to the product goal (e.g. fail closed where the spec says degrade) | Decline citing the spec/issue, resolve |
+| Contrary to the product goal (e.g. fail closed where the spec says degrade) | Decline citing the spec/issue, resolve. Never for data-protection rules (see below) |
 | Style or nitpick | Fix only if trivial and inside the diff; otherwise decline |
 | Real, but needs a larger change | Open an issue, link it in the thread, resolve; never grow this PR for it |
+
+The product-goal and hypothetical buckets never decline a finding that a
+data-protection rule of the project (losing, corrupting or leaking data, ignoring a
+user's data restriction) is broken: if it reproduces, it is a shipped-path defect.
 
 A finding is a claim. Reproduce it (a failing test, a command, a `path:line` read
 of the current head) before fixing; a finding you cannot reproduce is declined

@@ -18,9 +18,10 @@ developer tooling, model routing and orchestration preferences do not belong her
   artifacts and real exit codes.
 - Triage bot review findings against the product below: fix reproducible defects
   in the shipped path with a test first; decline hypothetical, out-of-scope or
-  goal-contradicting ones with a reason; move larger work to an issue. Post one
-  triage comment stating each finding's user impact in plain words. One bot round
-  per PR. Never add a rule to this file because of a single finding.
+  goal-contradicting ones with a reason (never a reproducible break of a
+  data-protection rule); move larger work to an issue. Post one triage comment
+  stating each finding's user impact in plain words; escalate unclear cases and
+  declines with user-visible harm. One bot round per PR. Never add a rule to this file because of a single finding.
 - Delete superseded implementations rather than keeping them beside the shipped
   path, which must not depend on development code.
 - Never commit credentials, private data or live configuration. Use synthetic

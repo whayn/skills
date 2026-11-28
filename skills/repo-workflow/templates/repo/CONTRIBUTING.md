@@ -93,7 +93,7 @@ a draft and disclose missing verification.
 - The PR's author triages bot findings against the product (`AGENTS.md`): fix
   reproducible shipped-path defects with a test, decline the rest with a reason,
   or open an issue; post one triage comment with each finding's plain-language
-  impact, escalating only unclear cases. One bot round per PR. Before handoff, an
+  impact, escalating unclear cases and any decline with user-visible harm. One bot round per PR. Before handoff, an
   independent review checks the frozen diff against its issue.
 - Maintainers squash-merge to `main` using the PR title. CI must pass and review
   threads must be resolved. No approval count is required on a solo-maintainer
