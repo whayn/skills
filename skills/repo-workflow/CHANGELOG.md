@@ -2,6 +2,11 @@
 
 All notable changes to `repo-workflow` are documented in this file.
 
+## [0.6.1] - 2026-11-28
+
+- "Keeping the Repository Lean": untangle the shipped path in two PRs (verbatim AST-identical split with a fresh-interpreter boundary test and a head-vs-base failure-set diff, then deletion).
+- "Maintaining This Skill": patch the installed copy and open the source PR in the same session, so updates never drop a lesson.
+
 ## [0.6.0] - 2026-11-28
 
 - Restore lessons that existed only in an installed copy: `references/stacked-prs.md` (CI dispatch, merging the base, collapsing the dependent diff), `references/releases.md` (readiness audit, release-prep PR, exact-commit verification, tagging, closing comment) and `references/pitfalls.md` (branch characters, title length with ` (#N)`, CI polling, review-thread mechanics, dependency issues, resuming interrupted work, toolchain differences).
