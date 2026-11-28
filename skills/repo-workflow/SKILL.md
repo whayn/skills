@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any coding agent that can run shell commands. Needs git and Python 3.9+; applying GitHub settings needs the GitHub CLI (gh) with admin rights.
 metadata:
   author: whayn
-  version: "0.6.0"
+  version: "0.6.1"
   source: https://github.com/whayn/skills
 ---
 
@@ -77,7 +77,7 @@ Scale ceremony to the blast radius of the change:
 
 Agent-maintained repositories drift toward more code, more tests and more rules, because each change adds and nothing removes. Counter it explicitly:
 
-- **One shipped path.** When an implementation is superseded, schedule its deletion in an issue, with its tests, docs and settings. The shipped path must not depend on development or experimental code (enforce it with an import-boundary test). Check this before building on an existing module.
+- **One shipped path.** When an implementation is superseded, schedule its deletion in an issue, with its tests, docs and settings. The shipped path must not depend on development or experimental code (enforce it with an import-boundary test). Check this before building on an existing module. Untangle in two PRs: first **split** (copy what the shipped path uses verbatim and confirm each copy is AST-identical to its original; add a boundary test that imports the shipped modules in a fresh `python -I` interpreter and fails on the base revision; prove behavior is preserved by running the full suite on a frozen head and on base with the same harness and diffing the sorted FAILED/ERROR sets), then **delete**.
 - **Stop work on code being replaced.** Close (as not planned) issues and draft PRs that optimize or harden code scheduled for deletion.
 - **Rules need evidence.** Add an `AGENTS.md` rule only after repeated real failures, and name them in the PR. When code is deleted, delete the rules that only applied to it. Rules state product behavior and data protection, not one reviewer's edge case.
 - **Watch the ratios.** Tests and docs growing much faster than source, many documents per feature, or several engines/implementations of one feature are signals to stop and consolidate, not progress. Raise it with the owner.
@@ -98,4 +98,4 @@ This skill owns the outer repository lifecycle. Developer tooling and inner-loop
 
 ## Maintaining This Skill
 
-Source: `https://github.com/whayn/skills` (`skills/repo-workflow`). Rationale and sources: `references/rationale.md`. Review triage: `references/review-triage.md`. Stacked PRs, releases and pitfalls: `references/stacked-prs.md`, `references/releases.md`, `references/pitfalls.md`. Bootstrap and settings reference: `references/bootstrap.md`.
+Source: `https://github.com/whayn/skills` (`skills/repo-workflow`). Change the source through that repository's PR workflow; when a lesson must apply at once, patch the installed copy too and open the source PR in the same session, keeping the wordings equivalent, so an update never drops it. Rationale and sources: `references/rationale.md`. Review triage: `references/review-triage.md`. Stacked PRs, releases and pitfalls: `references/stacked-prs.md`, `references/releases.md`, `references/pitfalls.md`. Bootstrap and settings reference: `references/bootstrap.md`.

@@ -126,8 +126,10 @@ superseded. Do not bury follow-up work in PR comments: open an issue.
 
 Keep `main` working. Each skill is versioned independently in its
 `SKILL.md` (`metadata.version`) and `skills/<skill-name>/CHANGELOG.md`. Any PR
-that changes files under `skills/<skill-name>/` must bump `metadata.version`
-and record the change in that skill's `CHANGELOG.md`.
+that changes files under `skills/<skill-name>/` must bump `metadata.version`,
+record the change in that skill's `CHANGELOG.md`, and bump both `version` fields
+in `.claude-plugin/marketplace.json` (`tests/test_marketplace.py` checks them).
+Changes to agent behavior also get a case in `evals/<skill-name>.json`.
 
 Version tags use `<skill-name>-vMAJOR.MINOR.PATCH` (for example,
 `repo-workflow-v0.3.1`) and are protected. Releases are a maintainer action,
