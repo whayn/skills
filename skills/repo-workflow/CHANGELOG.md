@@ -2,6 +2,14 @@
 
 All notable changes to `repo-workflow` are documented in this file.
 
+## [0.5.0] - 2026-11-28
+
+- Add `references/review-triage.md`: bot findings are triaged by the PR's agent into fix, decline or follow-up issue against the product goal, with one plain-language triage comment, one bot round per PR, no `AGENTS.md` rule from a single finding, and an independent spec review before handoff. Step 8 points to it.
+- Input Gate: specs lead with product behavior; invariants protect real data rather than replace the product description.
+- Add "Keeping the Repository Lean": one shipped path, deleting superseded implementations, stopping work on code being replaced, evidence for new rules, ratio warning signs and workspace hygiene.
+- Handoff reports in product terms for an owner who does not read diffs.
+- Templates: `AGENTS.md` gains a "Product" section and review-triage rules; `CONTRIBUTING.md` and the PR template describe the triage.
+
 ## [0.4.0] - 2026-11-14
 
 - Move repository bootstrap and GitHub settings instructions to `references/bootstrap.md` for progressive disclosure, keeping `SKILL.md` focused on the change lifecycle.
